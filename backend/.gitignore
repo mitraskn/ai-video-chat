@@ -1,0 +1,23 @@
+# Secrets: never commit
+.env
+
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# Test coverage data
+.coverage
+htmlcov/
+
+# AI model files (large; downloaded separately)
+models/
+
+# Uploaded call recordings (deleted after transcription, but never commit them)
+uploads/
+
+# Your own voice recordings for scripts/try_summary.py: never commit them
+samples/
+
+# Test-only copies of call recordings (KEEP_DEBUG_RECORDINGS): never commit them
+debug-recordings/

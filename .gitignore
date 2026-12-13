@@ -1,0 +1,25 @@
+# Project-wide ignore rules (backend/.gitignore and frontend/.gitignore add more).
+
+# Secrets: never commit any .env file, in any folder
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Claude Code: personal local settings (may contain allowed commands/paths)
+.claude/settings.local.json
+
+# Private data: call recordings, your own voice samples, AI model files
+backend/uploads/
+backend/samples/
+backend/debug-recordings/
+backend/models/
+
+# Installed packages and build output (re-created by uv / npm)
+.venv/
+**/.venv/
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+__pycache__/

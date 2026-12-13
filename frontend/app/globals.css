@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+/* "dark:" classes follow the theme switch (data-theme on <html>), not the system setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------- The two themes ----------
+   Each theme sets the same variables; the @theme block below turns them into
+   Tailwind colours (bg-page, bg-surface, border-line, text-ink, bg-primary...).
+   lib/theme.ts sets data-theme before the page is drawn (no flash). */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light; /* native form controls and scrollbars match */
+  --page: #ffffff;
+  --surface: #ffffff; /* cards */
+  --subtle: #f5f5f5; /* hover background, summary box */
+  --line: #000000; /* card borders */
+  --line-soft: #d4d4d4; /* rows inside cards */
+  --field: #737373; /* input borders */
+  --ink: #000000; /* text */
+  --muted: #525252; /* secondary text */
+  --primary: #000000; /* primary buttons */
+  --primary-hover: #262626;
+  --on-primary: #ffffff;
+  --accent: #fac775; /* active nav link, avatars (the yellow highlight) */
+  --on-accent: #000000;
+  --on-highlight: #000000;
+  --stage: #0a0a0a; /* call video area: dark in both themes (video looks best on dark) */
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1a1d2e;
+  --surface: #252a40;
+  --subtle: #1f2336;
+  --line: #3a3e55;
+  --line-soft: #3a3e55;
+  --field: #6b7092;
+  --ink: #e8e9f0;
+  --muted: #a3a6bd;
+  /* #7F77DD darkened slightly so white text on it passes contrast for small
+     text (4.5:1). Only used as a BACKGROUND: as text on navy it's too faint. */
+  --primary: #7067d9;
+  --primary-hover: #5f55d3;
+  --on-primary: #ffffff;
+  --accent: #7067d9;
+  --on-accent: #ffffff;
+  --on-highlight: #1a1d2e;
+  --stage: #12141f;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-highlight: #fac775; /* yellow marker for key words, both themes */
+  --color-on-highlight: var(--on-highlight);
+  --color-stage: var(--stage);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
